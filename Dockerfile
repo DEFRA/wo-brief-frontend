@@ -1,27 +1,32 @@
 ARG PORT=3000
 
-FROM defradigital/node-development:3.2.8-node24.22.3 AS development
+# Shared base stage. Base images are declared literally in FROM (not via ARG)
+# so Dependabot can see and update them.
+FROM defradigital/node-development:3.2.12-node24.23.0 AS base
 
 ENV TZ="Europe/London"
+
+COPY --chown=node:node --chmod=755 package*.json ./
+RUN npm install --ignore-scripts
+COPY --chown=node:node --chmod=755 . .
+
+FROM base AS development
 
 ARG PORT
 ENV PORT=${PORT}
 EXPOSE ${PORT}
 
-COPY --chown=node:node --chmod=755 package*.json ./
-RUN npm install
-COPY --chown=node:node --chmod=755 . .
 RUN npm run build:frontend
 
 CMD [ "npm", "run", "docker:dev" ]
 
-FROM development AS production_build
+FROM base AS production_build
 
 ENV NODE_ENV=production
 
 RUN npm run build:frontend
 
-FROM defradigital/node:3.2.8-node24.22.3 AS production
+FROM defradigital/node:3.2.12-node24.23.0 AS production
 
 ENV TZ="Europe/London"
 
