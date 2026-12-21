@@ -144,6 +144,7 @@ Provide a dashboard allowing users to:
 Provide a form for capturing waste observation information.
 
 **Site Information**
+
 - Site Name
 - Site Road
 - Site Town
@@ -151,15 +152,18 @@ Provide a form for capturing waste observation information.
 - Site Description and Setting
 
 **Satellite Imagery**
+
 - Before satellite image and capture date.
 - After satellite image and capture date.
 
 **Image Observations**
+
 - Multiple individual image observations.
 - Image Limitation.
 - Image Citation.
 
 **Supporting Report References**
+
 - Multiple NIRS references with associated dates.
 - Multiple MEMEX references.
 - Multiple Hostile Site references.
@@ -188,12 +192,14 @@ Report generation is performed asynchronously by backend services.
 Users can view and edit existing report information, subject to report lifecycle restrictions.
 
 **Report Statuses**
+
 - In Progress
 - Ready for Review
 - Requires Action
 - Complete
 
 **Report Priorities**
+
 - Not Set (default)
 - Critical
 - High
@@ -220,6 +226,7 @@ When a report has the status Requires Action, users can select multiple recommen
 Users can provide additional information through the Recommended Action Details field.
 
 Users can also:
+
 - Mark reports as complete.
 - Save permitted changes.
 - Re-submit modified reports for processing.
