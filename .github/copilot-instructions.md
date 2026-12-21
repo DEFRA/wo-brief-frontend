@@ -96,8 +96,6 @@
 4. For page or form changes, follow GOV.UK Design System component and pattern guidance. The repository skill `.github/defra-frontend-pages-forms/SKILL.md` contains DEFRA-specific requirements.
 5. Run the smallest relevant test first, then the format/lint suite and full tests for shared or server-wide changes.
 
-# Waste Observation Reports UI
-
 ## Project Overview
 
 The Waste Observation Reports UI is a web application being developed for the Department for Environment, Food & Rural Affairs (Defra).
