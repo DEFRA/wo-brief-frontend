@@ -1,0 +1,44 @@
+{
+    "site": {
+        "name": "Example site",
+        "road": "Example Road",
+        "town": "Example Town",
+        "boundary": [
+            {
+                "gridRef": "SD XXXXX XXXXX"
+            },
+            {
+                "gridRef": "SD XXXXX XXXXX"
+            },
+            {
+                "gridRef": "SD XXXXX XXXXX"
+            },
+            {
+                "gridRef": "SD XXXXX XXXXX"
+            }
+        ],
+        "descriptionAndSetting": "descriptionAndSetting"
+    },
+    "satelliteImages": {
+        "before": {
+            "url": "example-before",
+            "captureDate": "2025-04-12"
+        },
+        "after": {
+            "url": "example-after",
+            "captureDate": "2026-06-18"
+        },
+        "observations": [
+            {
+                "observation": "Example observation"
+            },
+            {
+                "observation": "Another example observation"
+            }
+        ],
+        "limitation": "Example limitation",
+        "citation": "Example citation"
+    },
+    "siteObservations": "Example observation",
+    "supportingDocumentReference": "example-document"
+}
