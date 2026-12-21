@@ -21,6 +21,20 @@
 - `npm run build:frontend` creates the production assets in `.public/`.
 - Run `npm run format:check && npm run lint && npm test` before completing JavaScript changes. Run `npm run build:frontend` when assets or templates affect the frontend build.
 - The pull request workflow also runs `npm run security-audit` and builds Docker; use `npm run git:pre-commit-hook` for the repository's full local gate.
+- `node mock-backend/mock-backend.mjs` starts the local mock backend on `http://127.0.0.1:3001`. Run it alongside `npm run dev`.
+
+## Local development with the mock backend
+
+The real backend APIs are not yet available locally. Use the mock backend in `mock-backend/` for local development so the frontend runs end to end without external services.
+
+- `mock-backend/mock-backend.mjs` is a dependency-free `node:http` server that returns static JSON. It currently serves the reports list and filters it by the `ref` query parameter.
+- `mock-backend/form-data.json` is the static example of the report form payload (site, satellite images, observations and supporting document references).
+- Treat the static data in `mock-backend/` as the local source of the data models. Whenever you add or change a field, payload, response shape, status, endpoint or query parameter used by the frontend, update the mock records, `form-data.json` and mock routes in the same change so `npm run dev` keeps working locally.
+- Add new mock endpoints to `mock-backend/mock-backend.mjs` rather than creating another mock server. Match the agreed API contract where one exists; otherwise keep the mock minimal and flag the assumed contract for review.
+- Keep static mock data realistic but fictional. Use placeholder grid references and example values; never add real site details, personal data, credentials or production URLs.
+- Configure the backend base URL through Convict in `src/config/config.js` with an environment variable, defaulting to the mock backend (`http://127.0.0.1:3001`) for local development. Never hard-code the mock URL in routes, controllers or services.
+- Keep API calls in a service/client module outside controllers, so the same code works against the mock locally and the real backend when deployed.
+- Do not import `mock-backend/` from `src/` or from tests. Vitest tests must not depend on the mock server running; mock HTTP calls in tests (for example with `vitest-fetch-mock`) using data consistent with the mock models.
 
 ## Architecture and conventions
 
@@ -57,7 +71,7 @@
 ### Cookies and sessions
 
 - Session caching supports in-memory Catbox locally and Redis by default in production.
-- `SESSION_CACHE_ENGINE` may be `redis`, `memory`, or `false`; Redis is unsuitable for local shared-state assumptions and memory cache is not for production.
+- `SESSION_CACHE_ENGINE` may be `redis` or `memory` (validated by Convict); memory cache is not for production.
 - Sensitive configuration is redacted in production through the existing logger configuration. Do not log cookies, authorization headers, passwords, tokens, or personal data.
 
 ## Testing
@@ -257,6 +271,8 @@ Satellite images and generated Word documents are stored in Amazon S3 by backend
 The frontend must not directly manage S3 storage unless explicitly required by the agreed architecture.
 
 API contracts should be treated as the source of truth for request and response structures.
+
+During local development the frontend uses the mock backend in `mock-backend/` (see "Local development with the mock backend"). Keep its static models in step with any frontend data changes.
 
 Do not invent API endpoints, payload properties or backend behaviour where an agreed contract exists.
 
